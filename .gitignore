@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.venv/
+venv/
+*.egg-info/
+
+# Generated outputs (kept as sample deliverables under outputs/, so we
+# don't ignore the whole folder -- just ignore future ad hoc local runs)
+outputs/weekly_reports/*/
+!outputs/weekly_reports/2026-07-09/
+outputs/monthly_deck/*.pdf
+outputs/monthly_deck/slide-*.jpg
+
+.DS_Store

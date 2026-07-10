@@ -1,0 +1,34 @@
+name: Weekly Project Health Report
+
+on:
+  schedule:
+    # Every Monday at 07:00 UTC
+    - cron: "0 7 * * 1"
+  workflow_dispatch: {}   # allows manual trigger from the Actions tab
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run agent across all sample project plans
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python run.py --all
+
+      - name: Commit generated reports
+        run: |
+          git config user.name "project-health-agent"
+          git config user.email "actions@users.noreply.github.com"
+          git add outputs/weekly_reports
+          git diff --cached --quiet || git commit -m "Weekly project health reports: $(date +'%Y-%m-%d')"
+          git push

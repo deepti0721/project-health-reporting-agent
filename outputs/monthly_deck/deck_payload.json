@@ -1,0 +1,71 @@
+{
+  "as_of": "2026-07-09",
+  "assessments": [
+    {
+      "project_name": "Zycus - UniSan S2P Implementation",
+      "rag_status": "Red",
+      "rule_trace": [
+        "Schedule: insufficient data (critical-path variance not available) -- excluded from scoring",
+        "Milestones: RED -- 42/383 tasks flagged Red (11%), 28 overdue tasks not yet started",
+        "Blockers/sentiment: insufficient data (no Comments sheet content) -- excluded from scoring",
+        "Budget: no cost/budget columns present in source data -- excluded from scoring (see Assumptions in RAG methodology doc)",
+        "Base status = worst factor = Red",
+        "Final status: Red"
+      ],
+      "reasoning": "This project is currently Red. Critical-path variance data was not available for this project, so schedule slippage could not be independently verified. 42 of 383 tracked tasks are flagged Red and 28 tasks are overdue and not yet started. No PM comment log was available, so stakeholder sentiment could not be assessed.",
+      "key_risks": [
+        "No specific blockers flagged in available data."
+      ],
+      "data_caveats": [
+        "Budget/cost data is not present in the source file; budget burn was excluded from scoring.",
+        "Critical-path variance figures were blank for this project's critical tasks.",
+        "No Comments sheet content was available for stakeholder sentiment analysis."
+      ],
+      "used_llm": false
+    },
+    {
+      "project_name": "Zycus - Titan S2P Implementation",
+      "rag_status": "Red",
+      "rule_trace": [
+        "Schedule: RED -- 100% of critical-path tasks with variance data have slipped (worst: -63d)",
+        "Milestones: AMBER -- 25 Red / 2 Amber tasks, 3 overdue-not-started",
+        "Blockers: AMBER -- 3 comment(s) flag blockers/delays/concerns",
+        "Budget: no cost/budget columns present in source data -- excluded from scoring (see Assumptions in RAG methodology doc)",
+        "Base status = worst factor = Red",
+        "Final status: Red"
+      ],
+      "reasoning": "This project is currently Red. 100% of critical-path tasks with variance data have slipped, with the worst task running 63 days behind its baseline. 25 of 492 tracked tasks are flagged Red and 3 tasks are overdue and not yet started. PM comments flag 3 open concern(s), for example: \"Due to parallel phase 1 activities onsite workshop dates are impacted\".",
+      "key_risks": [
+        "Due to parallel phase 1 activities onsite workshop dates are impacted",
+        "JDE mapping is pending only",
+        "JDE field mapping remain to complete for PO outbound & GR Inbound @vinayaka.soratoor@zycus.com"
+      ],
+      "data_caveats": [
+        "Budget/cost data is not present in the source file; budget burn was excluded from scoring."
+      ],
+      "used_llm": false
+    }
+  ],
+  "synthesis": {
+    "portfolio_distribution": {
+      "Red": 2,
+      "Amber": 0,
+      "Green": 0
+    },
+    "cross_project_themes": [
+      "2 of 2 tracked projects are currently Red, suggesting portfolio-wide delivery pressure rather than an isolated issue.",
+      "Multiple projects reference dependency on external workshops/data mapping activities as a source of delay."
+    ],
+    "emerging_risks": [
+      "No specific blockers flagged in available data.",
+      "Due to parallel phase 1 activities onsite workshop dates are impacted"
+    ],
+    "recommendations": [
+      "Prioritize executive sponsor attention on the Red project(s) listed above; confirm recovery plans exist and have committed dates.",
+      "Request updated cost/budget data be added to project plans -- it is currently unavailable and is a blind spot in every RAG assessment this cycle.",
+      "Standardize the Comments/status-log format across PMs; at least one project had no usable stakeholder-sentiment data this cycle."
+    ],
+    "trend_note": "Trend-over-time is illustrative: sample data provides one snapshot per project. In production this section compares each project's current status against its prior weekly runs.",
+    "used_llm": false
+  }
+}
